@@ -1,0 +1,215 @@
+Microsoft Windows [Version 10.0.26200.9168]
+(c) Microsoft Corporation. All rights reserved.
+
+C:\Users\hetga>docker info
+Client:
+ Version:    29.2.1
+ Context:    desktop-linux
+ Debug Mode: false
+ Plugins:
+  agent: create or run AI agents (Docker Inc.)
+    Version:  v1.29.0
+    Path:     C:\Program Files\Docker\cli-plugins\docker-agent.exe
+  ai: Docker AI Agent - Ask Gordon (Docker Inc.)
+    Version:  v1.19.0
+    Path:     C:\Program Files\Docker\cli-plugins\docker-ai.exe
+  buildx: Docker Buildx (Docker Inc.)
+    Version:  v0.32.1-desktop.1
+    Path:     C:\Program Files\Docker\cli-plugins\docker-buildx.exe
+  compose: Docker Compose (Docker Inc.)
+    Version:  v5.1.0
+    Path:     C:\Program Files\Docker\cli-plugins\docker-compose.exe
+  debug: Get a shell into any image or container (Docker Inc.)
+    Version:  0.0.47
+    Path:     C:\Program Files\Docker\cli-plugins\docker-debug.exe
+  desktop: Docker Desktop commands (Docker Inc.)
+    Version:  v0.3.0
+    Path:     C:\Program Files\Docker\cli-plugins\docker-desktop.exe
+  dhi: CLI for managing Docker Hardened Images (Docker Inc.)
+    Version:  v0.0.1
+    Path:     C:\Users\hetga\.docker\cli-plugins\docker-dhi.exe
+  extension: Manages Docker extensions (Docker Inc.)
+    Version:  v0.2.31
+    Path:     C:\Program Files\Docker\cli-plugins\docker-extension.exe
+  init: Creates Docker-related starter files for your project (Docker Inc.)
+    Version:  v1.4.0
+    Path:     C:\Program Files\Docker\cli-plugins\docker-init.exe
+  mcp: Docker MCP Plugin (Docker Inc.)
+    Version:  v0.40.1
+    Path:     C:\Program Files\Docker\cli-plugins\docker-mcp.exe
+  model: Docker Model Runner (Docker Inc.)
+    Version:  v1.1.5
+    Path:     C:\Program Files\Docker\cli-plugins\docker-model.exe
+  offload: Docker Offload (Docker Inc.)
+    Version:  v0.5.70
+    Path:     C:\Program Files\Docker\cli-plugins\docker-offload.exe
+  pass: Docker Pass Secrets Manager Plugin (beta) (Docker Inc.)
+    Version:  v0.0.24
+    Path:     C:\Program Files\Docker\cli-plugins\docker-pass.exe
+  sandbox: Docker Sandbox (Docker Inc.)
+    Version:  v0.12.0
+    Path:     C:\Program Files\Docker\cli-plugins\docker-sandbox.exe
+  sbom: View the packaged-based Software Bill Of Materials (SBOM) for an image (Anchore Inc.)
+    Version:  0.6.0
+    Path:     C:\Program Files\Docker\cli-plugins\docker-sbom.exe
+  scout: Docker Scout (Docker Inc.)
+    Version:  v1.20.1
+    Path:     C:\Program Files\Docker\cli-plugins\docker-scout.exe
+
+Server:
+ Containers: 0
+  Running: 0
+  Paused: 0
+  Stopped: 0
+ Images: 0
+ Server Version: 29.2.1
+ Storage Driver: overlayfs
+  driver-type: io.containerd.snapshotter.v1
+ Logging Driver: json-file
+ Cgroup Driver: cgroupfs
+ Cgroup Version: 2
+ Plugins:
+  Volume: local
+  Network: bridge host ipvlan macvlan null overlay
+  Log: awslogs fluentd gcplogs gelf journald json-file local splunk syslog
+ CDI spec directories:
+  /etc/cdi
+  /var/run/cdi
+ Discovered Devices:
+  cdi: docker.com/gpu=webgpu
+ Swarm: inactive
+ Runtimes: nvidia runc io.containerd.runc.v2
+ Default Runtime: runc
+ Init Binary: docker-init
+ containerd version: dea7da592f5d1d2b7755e3a161be07f43fad8f75
+ runc version: v1.3.4-0-gd6d73eb8
+ init version: de40ad0
+ Security Options:
+  seccomp
+   Profile: builtin
+  cgroupns
+ Kernel Version: 6.18.33.2-microsoft-standard-WSL2
+ Operating System: Docker Desktop
+ OSType: linux
+ Architecture: x86_64
+ CPUs: 8
+ Total Memory: 3.724GiB
+ Name: docker-desktop
+ ID: d0dddb7e-0fd1-4e06-917b-c7c761b700dc
+ Docker Root Dir: /var/lib/docker
+ Debug Mode: false
+ HTTP Proxy: http.docker.internal:3128
+ HTTPS Proxy: http.docker.internal:3128
+ No Proxy: hubproxy.docker.internal
+ Labels:
+  com.docker.desktop.address=npipe://\\.\pipe\docker_cli
+ Experimental: false
+ Insecure Registries:
+  hubproxy.docker.internal:5555
+  ::1/128
+  127.0.0.0/8
+ Live Restore Enabled: false
+ Firewall Backend: iptables
+
+
+C:\Users\hetga>docker ps
+CONTAINER ID   IMAGE     COMMAND   CREATED   STATUS    PORTS     NAMES
+
+C:\Users\hetga>docker run -d --name minio -p 9000:9000 -p 9001:9001 -e MINIO_ROOT_USER=admin -e MINIO_ROOT_PASSWORD=Minio@12345 minio/minio server /data --console-address ":9001"
+Unable to find image 'minio/minio:latest' locally
+latest: Pulling from minio/minio
+b83ce1c86227: Pull complete
+f94d28849fa3: Pull complete
+71e9fc939447: Pull complete
+f9c0805c25ee: Pull complete
+81260b173076: Pull complete
+1008deaf6ec4: Pull complete
+c1bc68842c41: Pull complete
+0288b5a0d7e7: Pull complete
+34013573f278: Pull complete
+Digest: sha256:14cea493d9a34af32f524e538b8346cf79f3321eff8e708c1e2960462bd8936e
+Status: Downloaded newer image for minio/minio:latest
+46b13173211acb994a05b09b67da89d90b9f03e07899bd955c1324b40c2a968b
+
+C:\Users\hetga>docker ps
+CONTAINER ID   IMAGE         COMMAND                  CREATED              STATUS              PORTS                                                             NAMES
+46b13173211a   minio/minio   "/usr/bin/docker-ent…"   About a minute ago   Up About a minute   0.0.0.0:9000-9001->9000-9001/tcp, [::]:9000-9001->9000-9001/tcp   minio
+
+C:\Users\hetga>docker run -d --name minio -p 9000:9000 -p 9001:9001 -e MINIO_ROOT_USER=admin -e MINIO_ROOT_PASSWORD=Minio@12345 minio/minio server /data --console-address ":9001"
+docker: Error response from daemon: Conflict. The container name "/minio" is already in use by container "46b13173211acb994a05b09b67da89d90b9f03e07899bd955c1324b40c2a968b". You have to remove (or rename) that container to be able to reuse that name.
+
+Run 'docker run --help' for more information
+
+C:\Users\hetga>docker ps -a --filter "name=minio"
+CONTAINER ID   IMAGE         COMMAND                  CREATED         STATUS         PORTS                                                             NAMES
+46b13173211a   minio/minio   "/usr/bin/docker-ent…"   5 minutes ago   Up 4 minutes   0.0.0.0:9000-9001->9000-9001/tcp, [::]:9000-9001->9000-9001/tcp   minio
+
+C:\Users\hetga>mkdir minio_partition_lab
+
+C:\Users\hetga>cd minio_partition_lab
+
+C:\Users\hetga\minio_partition_lab>mkdir data
+
+C:\Users\hetga\minio_partition_lab>mkdir scripts
+
+C:\Users\hetga\minio_partition_lab>dir
+ Volume in drive C has no label.
+ Volume Serial Number is F269-7BB3
+
+ Directory of C:\Users\hetga\minio_partition_lab
+
+16-08-2026  19:20    <DIR>          .
+16-08-2026  19:19    <DIR>          ..
+16-08-2026  19:19    <DIR>          data
+16-08-2026  19:20    <DIR>          scripts
+               0 File(s)              0 bytes
+               4 Dir(s)  14,177,263,616 bytes free
+
+C:\Users\hetga\minio_partition_lab>python --version
+Python 3.12.10
+
+C:\Users\hetga\minio_partition_lab>pip --version
+pip 25.0.1 from C:\Program Files\Python312\Lib\site-packages\pip (python 3.12)
+
+C:\Users\hetga\minio_partition_lab>pip install boto3 pandas
+Defaulting to user installation because normal site-packages is not writeable
+Collecting boto3
+  Downloading boto3-1.43.72-py3-none-any.whl.metadata (6.6 kB)
+Collecting pandas
+  Using cached pandas-3.0.5-cp312-cp312-win_amd64.whl.metadata (19 kB)
+Collecting botocore<1.44.0,>=1.43.72 (from boto3)
+  Downloading botocore-1.43.72-py3-none-any.whl.metadata (5.6 kB)
+Collecting jmespath<2.0.0,>=0.7.1 (from boto3)
+  Downloading jmespath-1.1.0-py3-none-any.whl.metadata (7.6 kB)
+Collecting s3transfer<0.20.0,>=0.19.0 (from boto3)
+  Downloading s3transfer-0.19.2-py3-none-any.whl.metadata (1.7 kB)
+Collecting numpy>=1.26.0 (from pandas)
+  Using cached numpy-2.5.2-cp312-cp312-win_amd64.whl.metadata (6.6 kB)
+Collecting python-dateutil>=2.8.2 (from pandas)
+  Using cached python_dateutil-2.9.0.post0-py2.py3-none-any.whl.metadata (8.4 kB)
+Collecting tzdata (from pandas)
+  Using cached tzdata-2026.3-py2.py3-none-any.whl.metadata (1.4 kB)
+Collecting urllib3!=2.2.0,<3,>=1.25.4 (from botocore<1.44.0,>=1.43.72->boto3)
+  Using cached urllib3-2.7.0-py3-none-any.whl.metadata (6.9 kB)
+Collecting six>=1.5 (from python-dateutil>=2.8.2->pandas)
+  Using cached six-1.17.0-py2.py3-none-any.whl.metadata (1.7 kB)
+Downloading boto3-1.43.72-py3-none-any.whl (140 kB)
+Using cached pandas-3.0.5-cp312-cp312-win_amd64.whl (9.8 MB)
+Downloading botocore-1.43.72-py3-none-any.whl (15.6 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 15.6/15.6 MB 2.4 MB/s eta 0:00:00
+Downloading jmespath-1.1.0-py3-none-any.whl (20 kB)
+Using cached numpy-2.5.2-cp312-cp312-win_amd64.whl (12.5 MB)
+Using cached python_dateutil-2.9.0.post0-py2.py3-none-any.whl (229 kB)
+Downloading s3transfer-0.19.2-py3-none-any.whl (90 kB)
+Using cached tzdata-2026.3-py2.py3-none-any.whl (348 kB)
+Using cached six-1.17.0-py2.py3-none-any.whl (11 kB)
+Using cached urllib3-2.7.0-py3-none-any.whl (131 kB)
+Installing collected packages: urllib3, tzdata, six, numpy, jmespath, python-dateutil, pandas, botocore, s3transfer, boto3
+  WARNING: The scripts f2py.exe and numpy-config.exe are installed in 'C:\Users\hetga\AppData\Roaming\Python\Python312\Scripts' which is not on PATH.
+  Consider adding this directory to PATH or, if you prefer to suppress this warning, use --no-warn-script-location.
+Successfully installed boto3-1.43.72 botocore-1.43.72 jmespath-1.1.0 numpy-2.5.2 pandas-3.0.5 python-dateutil-2.9.0.post0 s3transfer-0.19.2 six-1.17.0 tzdata-2026.3 urllib3-2.7.0
+
+[notice] A new release of pip is available: 25.0.1 -> 26.2.1
+[notice] To update, run: python.exe -m pip install --upgrade pip
+
+C:\Users\hetga\minio_partition_lab>
